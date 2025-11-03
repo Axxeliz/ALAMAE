@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos</title>
+</head>
+<body>
+    <header>
+        <h1>🛍️ Productos disponibles</h1>
+
+        <!-- 🔗 Botón para ir al carrito -->
+        <a href="{{ url_for('carrito.ver_carrito') }}" style="
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        ">
+            🛒 Ver carrito
+        </a>
+    </header>
+
+    <hr>
+
+    <!-- Listado de productos -->
+    {% for producto in productos %}
+        <div style="margin-bottom: 20px;">
+            <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" width="150">
+            <h2>{{ producto.nombre }}</h2>
+            <p>{{ producto.descripcion }}</p>
+            <p><strong>Precio:</strong> {{ producto.precio }} Gs</p>
+
+            <!-- Botón para agregar al carrito -->
+            <a href="{{ url_for('carrito.agregar_producto', id_producto=producto.id) }}" style="
+                background-color: #28a745;
+                color: white;
+                padding: 5px 10px;
+                text-decoration: none;
+                border-radius: 3px;
+            ">
+                ➕ Agregar al carrito
+            </a>
+        </div>
+    {% endfor %}
+</body>
+</html>
